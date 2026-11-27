@@ -68,3 +68,10 @@ export function todayLabel(state: DayState): string {
   }
   return "Geschlossen";
 }
+
+/** Zeitpunkt (ms seit 1970), ab dem der Reservierungshinweis nicht mehr gezeigt wird. */
+export const RESERVATION_NOTICE_END = Date.parse(SITE.reservationNotice.until);
+
+export function isReservationNoticeActive(now: number = Date.now()): boolean {
+  return now < RESERVATION_NOTICE_END;
+}

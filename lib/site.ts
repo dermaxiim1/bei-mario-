@@ -76,6 +76,23 @@ export const SITE = {
     reopen: "",
   },
 
+  // Vorübergehender Reservierungshinweis oben auf der Startseite.
+  // Verschwindet von selbst ab `until` (1. Januar 2027, 00:00 Uhr deutscher Zeit;
+  // im Winter gilt MEZ = UTC+1). Danach kann der Block bleiben oder gelöscht werden.
+  reservationNotice: {
+    until: "2027-01-01T00:00:00+01:00",
+    title: "Bitte vor dem Besuch anrufen",
+    text: "Liebe Gäste, im Dezember finden bei uns viele Weihnachtsfeiern statt. An einzelnen Terminen sind wir deshalb ausgebucht oder haben eine geschlossene Gesellschaft. Bitte ruft uns bis einschließlich 31. Dezember vor eurem Besuch an und reserviert einen Tisch. Wir freuen uns auf euch!",
+    cta: "Jetzt anrufen",
+    // Marios Plakat (Vorlage 1122 × 1402 px, nicht hochgerechnet).
+    poster: {
+      src: "/images/events/poster-dezember-anrufen.jpg",
+      width: 1122,
+      height: 1402,
+      alt: "Plakat von Bei Mario: Bitte vor dem Besuch anrufen. Im Dezember finden bei uns viele Weihnachtsfeiern statt. An manchen Tagen sind wir ausgebucht oder haben eine geschlossene Gesellschaft. Bitte reserviert bis zum 31. Dezember vor eurem Besuch telefonisch einen Tisch, Telefon 0171 6846350. Wir freuen uns auf euch!",
+    },
+  },
+
   nav: [
     { href: "#geschichte", label: "Geschichte" },
     { href: "#karte", label: "Karte" },

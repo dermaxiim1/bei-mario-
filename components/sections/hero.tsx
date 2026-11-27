@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { isReservationNoticeActive } from "@/lib/hours";
 import { SITE } from "@/lib/site";
 
 const HEADLINE_LINES: { words?: string[]; em?: string; suffix?: string }[] = [
@@ -10,7 +11,7 @@ const HEADLINE_LINES: { words?: string[]; em?: string; suffix?: string }[] = [
 
 export function Hero() {
   return (
-    <section className="relative grid min-h-screen items-center gap-10 px-6 pb-20 pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-14 lg:pt-40">
+    <section className="relative grid min-h-screen items-center gap-10 px-6 pb-20 pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-14 lg:pt-40 [[data-reservation-notice]:not([hidden])~&]:min-h-0 [[data-reservation-notice]:not([hidden])~&]:pt-12 lg:[[data-reservation-notice]:not([hidden])~&]:pt-16">
       <div className="relative z-10">
         <div className="mb-7 inline-flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-ink-soft">
           <span className="h-px w-7 bg-ink-soft" />
@@ -70,7 +71,8 @@ export function Hero() {
             src="/images/hero/mario-empfang.jpg"
             alt="Mario begrüßt seine Gäste an der Bar mit einem Glas Sekt"
             fill
-            preload
+            // Solange Hinweis und Termine darüber stehen, liegt das Bild weit unten.
+            preload={!isReservationNoticeActive()}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-[center_30%]"
           />
