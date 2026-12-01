@@ -8,11 +8,12 @@ export type SiteHourBlock = {
 };
 
 const HOURS: readonly SiteHourBlock[] = [
-  { dayLabel: "Montag", days: [1], closed: true, label: "Ruhetag" },
-  { dayLabel: "Dienstag", days: [2], from: "12:00", to: "19:00" },
-  { dayLabel: "Mittwoch – Freitag", days: [3, 4, 5], from: "12:00", to: "19:30" },
-  { dayLabel: "Samstag", days: [6], from: "12:00", to: "19:00" },
-  { dayLabel: "Sonntag", days: [0], from: "12:00", to: "17:00" },
+  { dayLabel: "Montag und Dienstag", days: [1, 2], closed: true, label: "Ruhetag" },
+  { dayLabel: "Mittwoch", days: [3], from: "12:00", to: "19:00" },
+  { dayLabel: "Donnerstag", days: [4], from: "12:00", to: "19:00" },
+  { dayLabel: "Freitag", days: [5], from: "12:00", to: "19:30" },
+  { dayLabel: "Samstag", days: [6], from: "13:00", to: "19:00" },
+  { dayLabel: "Sonntag", days: [0], from: "12:00", to: "18:30" },
 ];
 
 export const SITE = {
@@ -67,6 +68,12 @@ export const SITE = {
   },
 
   hours: HOURS,
+
+  // Winterzeiten laut Marios Aushang vom 01.12.2026. Ab 1. April 2027 neu abfragen.
+  hoursSeason: {
+    label: "Winterzeiten vom 1. Dezember 2026 bis 31. März 2027",
+    pdf: "/menu/oeffnungszeiten-winter-2026-27.pdf",
+  },
 
   // Geschlossene Gesellschaft / private Veranstaltungen.
   // Tage oder Zeiträume einfach ergänzen bzw. entfernen; active steuert die Anzeige.

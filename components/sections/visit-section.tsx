@@ -62,9 +62,18 @@ export function VisitSection() {
               ))}
             </ul>
             <p className="mt-5 text-sm leading-snug opacity-85">
-              Für Feierlichkeiten und Veranstaltungen sind nach Absprache andere
-              Zeiten möglich. Sprechen Sie Mario an.
+              {SITE.hoursSeason.label}. Für Feiern und Veranstaltungen öffnen wir
+              nach Absprache auch an den Ruhetagen und zu anderen Zeiten.
+              Sprechen Sie Mario an.
             </p>
+            <a
+              href={SITE.hoursSeason.pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block py-2 text-sm font-medium underline decoration-cream/50 underline-offset-4 transition-colors hover:decoration-cream"
+            >
+              Öffnungszeiten als PDF
+            </a>
           </div>
         </div>
 
