@@ -49,21 +49,10 @@ export const EVENTS: EventItem[] = [
     },
   },
   {
-    title: "Silvesterparty 2027",
-    desc:
-      "Gemeinsam ins neue Jahr feiern: rustikales Buffet, Mitternachtssuppe und ein Glas Sekt zum Anstoßen.",
-    date: "Donnerstag, 31. Dezember · ab 18:00",
-    highlight: "30\u00a0€ pro Person · Buffet, Mitternachtssuppe und 1 Glas Sekt",
-    poster: {
-      image: "/images/events/poster-silvester-31-dez.jpg",
-      pdf: "/menu/poster-silvester-31-dez.pdf",
-    },
-  },
-  {
     title: "Grünkohl-Buffet",
     desc:
       "Norddeutscher Klassiker am langen Tisch — Grünkohl wie er sein soll, mit Pinkel, Kassler und mehr.",
-    date: "Dienstag, 1. Dezember · ab 12:30",
+    date: "Termin auf Anfrage",
   },
   {
     title: "Sri Lanka Buffet",
