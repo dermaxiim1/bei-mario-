@@ -83,18 +83,29 @@ export const SITE = {
     reopen: "",
   },
 
-  // Betriebsferien zum Jahreswechsel laut Marios Nachricht vom 05.12.2026.
-  // `from`/`to` = erster und letzter Schließtag (deutsche Zeit). Der Hinweis
-  // steht oben auf der Startseite bis `until` und verschwindet dann von selbst.
-  // „Heute geöffnet …“ und die Google-Daten (JSON-LD) richten sich danach.
+  // Betriebsferien laut Marios Nachrichten vom 05.12. und 09.12.2026.
+  // `from`/`to` = erster und letzter Schließtag (deutsche Zeit). Vergangene
+  // Zeiträume blendet die Seite selbst aus; der ganze Hinweis verschwindet ab
+  // `until`. „Heute geöffnet …“ und die Google-Daten (JSON-LD) richten sich danach.
   holidayClosure: {
-    from: "2026-12-27",
-    to: "2027-01-01",
-    until: "2027-01-02T00:00:00+01:00",
-    title: "Betriebsferien zum Jahreswechsel",
-    period: "Vom 27. Dezember 2026 bis 1. Januar 2027 haben wir geschlossen.",
-    reopen: "Ab Samstag, 2. Januar 2027, sind wir wieder für euch da.",
-    reopenShort: "2. Januar",
+    title: "Betriebsferien",
+    until: "2027-01-20T00:00:00+01:00",
+    periods: [
+      {
+        from: "2026-12-27",
+        to: "2027-01-01",
+        text: "vom 27. Dezember 2026 bis 1. Januar 2027",
+        reopen: "Samstag, 2. Januar 2027",
+        reopenShort: "2. Januar",
+      },
+      {
+        from: "2027-01-07",
+        to: "2027-01-19",
+        text: "vom 7. bis 19. Januar 2027",
+        reopen: "Mittwoch, 20. Januar 2027",
+        reopenShort: "20. Januar",
+      },
+    ],
   },
 
   // Vorübergehender Reservierungshinweis oben auf der Startseite.

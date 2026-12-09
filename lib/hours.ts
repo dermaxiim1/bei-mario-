@@ -34,24 +34,41 @@ function isoDay(d: Date): string {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
-/** Liegt der Tag in den Betriebsferien? */
-export function isHolidayClosed(now: Date = nowInBerlin()): boolean {
+type ClosurePeriod = (typeof SITE.holidayClosure.periods)[number];
+
+/** Ferienzeitraum, in dem der Tag liegt, sonst undefined. */
+export function currentClosure(now: Date = nowInBerlin()): ClosurePeriod | undefined {
   const day = isoDay(now);
-  const { from, to } = SITE.holidayClosure;
-  return day >= from && day <= to;
+  return SITE.holidayClosure.periods.find((p) => day >= p.from && day <= p.to);
+}
+
+/** Ferienzeiträume, die heute noch laufen oder noch kommen. */
+export function upcomingClosures(now: Date = nowInBerlin()): ClosurePeriod[] {
+  const day = isoDay(now);
+  return SITE.holidayClosure.periods.filter((p) => p.to >= day);
+}
+
+/** Satz für den Hinweis, passend zu den noch offenen Zeiträumen. */
+export function holidayNoticeText(now: Date = nowInBerlin()): string {
+  const open = upcomingClosures(now);
+  if (open.length === 0) return "";
+  const last = open[open.length - 1];
+  const between = open.length > 1 ? " Dazwischen haben wir wie gewohnt geöffnet." : "";
+  return `Wir haben ${open.map((p) => p.text).join(" und ")} geschlossen.${between} Ab ${last.reopen} sind wir wieder für euch da.`;
 }
 
 export const HOLIDAY_NOTICE_END = Date.parse(SITE.holidayClosure.until);
 
 export function isHolidayNoticeActive(now: number = Date.now()): boolean {
-  return now < HOLIDAY_NOTICE_END;
+  return now < HOLIDAY_NOTICE_END && upcomingClosures().length > 0;
 }
 
 export function getDayState(now: Date = nowInBerlin()): DayState {
-  if (isHolidayClosed(now)) {
+  const closure = currentClosure(now);
+  if (closure) {
     return {
       status: "closed",
-      nextOpen: { dayLabel: `Betriebsferien, ab ${SITE.holidayClosure.reopenShort}`, from: "" },
+      nextOpen: { dayLabel: `Betriebsferien, ab ${closure.reopenShort}`, from: "" },
     };
   }
   const dow = now.getDay(); // 0 = So

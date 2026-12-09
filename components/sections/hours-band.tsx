@@ -1,6 +1,7 @@
 import {
   getDayState,
   HOLIDAY_NOTICE_END,
+  holidayNoticeText,
   isHolidayNoticeActive,
   todayLabel,
 } from "@/lib/hours";
@@ -39,7 +40,7 @@ export function HoursBand({ first = false }: { first?: boolean }) {
               {closure.title}
             </p>
             <p className="mt-2 text-base leading-relaxed lg:mt-0 lg:text-lg">
-              {closure.period} {closure.reopen}{" "}
+              {holidayNoticeText()}{" "}
               <span className="whitespace-nowrap">Euer Mario</span>
             </p>
             <script
