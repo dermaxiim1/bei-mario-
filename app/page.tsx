@@ -6,12 +6,13 @@ import {
 import { FoodtruckSection } from "@/components/sections/foodtruck-section";
 import { GallerySection } from "@/components/sections/gallery-section";
 import { Hero } from "@/components/sections/hero";
+import { HoursBand } from "@/components/sections/hours-band";
 import { MenuCards } from "@/components/sections/menu-cards";
 import { ReservationNotice } from "@/components/sections/reservation-notice";
 import { ReviewsSection } from "@/components/sections/reviews-section";
 import { TageskarteSection } from "@/components/sections/tageskarte-section";
 import { VisitSection } from "@/components/sections/visit-section";
-import { isReservationNoticeActive } from "@/lib/hours";
+import { isHolidayNoticeActive, isReservationNoticeActive } from "@/lib/hours";
 import { restaurantJsonLd } from "@/lib/json-ld";
 
 // Stündlich neu erzeugen: so stimmt "Heute geöffnet …" und der befristete
@@ -22,12 +23,17 @@ export default function HomePage() {
   // Solange der Hinweis läuft, stehen die kommenden Termine direkt darunter.
   // Danach rücken sie wieder an ihren Platz weiter unten.
   const eventsOnTop = isReservationNoticeActive();
+  // Öffnungszeiten (mit Betriebsferien) stehen ganz oben, solange einer der
+  // befristeten Hinweise gilt; sonst direkt unter dem Hero.
+  const hoursOnTop = eventsOnTop || isHolidayNoticeActive();
 
   return (
     <main>
       <ReservationNotice />
+      {hoursOnTop && <HoursBand first={!eventsOnTop} />}
       {eventsOnTop && <EventsSection />}
       <Hero />
+      {!hoursOnTop && <HoursBand />}
       <MenuCards />
       <TageskarteSection />
       <About />

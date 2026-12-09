@@ -27,7 +27,33 @@ function nowInBerlin(): Date {
   );
 }
 
+/** Kalendertag als "JJJJ-MM-TT" (Wanduhr Berlin, siehe nowInBerlin). */
+function isoDay(d: Date): string {
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+/** Liegt der Tag in den Betriebsferien? */
+export function isHolidayClosed(now: Date = nowInBerlin()): boolean {
+  const day = isoDay(now);
+  const { from, to } = SITE.holidayClosure;
+  return day >= from && day <= to;
+}
+
+export const HOLIDAY_NOTICE_END = Date.parse(SITE.holidayClosure.until);
+
+export function isHolidayNoticeActive(now: number = Date.now()): boolean {
+  return now < HOLIDAY_NOTICE_END;
+}
+
 export function getDayState(now: Date = nowInBerlin()): DayState {
+  if (isHolidayClosed(now)) {
+    return {
+      status: "closed",
+      nextOpen: { dayLabel: `Betriebsferien, ab ${SITE.holidayClosure.reopenShort}`, from: "" },
+    };
+  }
   const dow = now.getDay(); // 0 = So
   const minutes = now.getHours() * 60 + now.getMinutes();
   const block = SITE.hours.find((b) => (b.days as readonly number[]).includes(dow));
@@ -62,9 +88,10 @@ export function todayLabel(state: DayState): string {
   if (state.status === "open") return `Heute geöffnet bis ${state.until}`;
   if (state.nextOpen) {
     const d = state.nextOpen.dayLabel;
+    if (!state.nextOpen.from) return `Geschlossen · ${d} wieder geöffnet`;
     return d === "heute"
       ? `Heute geöffnet ab ${state.nextOpen.from}`
-      : `Geschlossen — ${d} ab ${state.nextOpen.from}`;
+      : `Geschlossen · ${d} ab ${state.nextOpen.from}`;
   }
   return "Geschlossen";
 }

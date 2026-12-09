@@ -45,5 +45,15 @@ export const restaurantJsonLd = {
     longitude: SITE.address.geo.lng,
   },
   openingHoursSpecification: buildOpeningHoursSpec(),
+  // Betriebsferien: geschlossen = opens und closes 00:00 (schema.org-Konvention).
+  specialOpeningHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      opens: "00:00",
+      closes: "00:00",
+      validFrom: SITE.holidayClosure.from,
+      validThrough: SITE.holidayClosure.to,
+    },
+  ],
   hasMenu: `${SITE.url}#karte`,
 } as const;

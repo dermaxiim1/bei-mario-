@@ -11,7 +11,7 @@ const HEADLINE_LINES: { words?: string[]; em?: string; suffix?: string }[] = [
 
 export function Hero() {
   return (
-    <section className="relative grid min-h-screen items-center gap-10 px-6 pb-20 pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-14 lg:pt-40 [[data-reservation-notice]:not([hidden])~&]:min-h-0 [[data-reservation-notice]:not([hidden])~&]:pt-12 lg:[[data-reservation-notice]:not([hidden])~&]:pt-16">
+    <section className="relative grid min-h-screen items-center gap-10 px-6 pb-20 pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-14 lg:pt-40 [[data-reservation-notice]:not([hidden])~&]:min-h-0 [[data-reservation-notice]:not([hidden])~&]:pt-12 lg:[[data-reservation-notice]:not([hidden])~&]:pt-16 [[data-hours-first]~&]:min-h-0 [[data-hours-first]~&]:pt-12 lg:[[data-hours-first]~&]:pt-16">
       <div className="relative z-10">
         <div className="mb-7 inline-flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-ink-soft">
           <span className="h-px w-7 bg-ink-soft" />

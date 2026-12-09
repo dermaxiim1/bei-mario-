@@ -1,5 +1,5 @@
 import { SectionLabel } from "@/components/ui/section-label";
-import { getDayState, todayLabel } from "@/lib/hours";
+import { getDayState, isHolidayNoticeActive, todayLabel } from "@/lib/hours";
 import { SITE } from "@/lib/site";
 
 export function VisitSection() {
@@ -46,6 +46,15 @@ export function VisitSection() {
                 )}
               </div>
             )}
+
+          {isHolidayNoticeActive() && (
+            <div className="mt-9 rounded-sm border border-cream/30 bg-cream/10 p-5">
+              <p className="font-serif text-xl italic">{SITE.holidayClosure.title}</p>
+              <p className="mt-2 text-base leading-snug opacity-90">
+                {SITE.holidayClosure.period} {SITE.holidayClosure.reopen}
+              </p>
+            </div>
+          )}
 
           <div className="mt-9">
             <p className="mb-2 text-sm uppercase tracking-[0.14em] opacity-85">

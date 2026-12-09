@@ -83,6 +83,20 @@ export const SITE = {
     reopen: "",
   },
 
+  // Betriebsferien zum Jahreswechsel laut Marios Nachricht vom 05.12.2026.
+  // `from`/`to` = erster und letzter Schließtag (deutsche Zeit). Der Hinweis
+  // steht oben auf der Startseite bis `until` und verschwindet dann von selbst.
+  // „Heute geöffnet …“ und die Google-Daten (JSON-LD) richten sich danach.
+  holidayClosure: {
+    from: "2026-12-27",
+    to: "2027-01-01",
+    until: "2027-01-02T00:00:00+01:00",
+    title: "Betriebsferien zum Jahreswechsel",
+    period: "Vom 27. Dezember 2026 bis 1. Januar 2027 haben wir geschlossen.",
+    reopen: "Ab Samstag, 2. Januar 2027, sind wir wieder für euch da.",
+    reopenShort: "2. Januar",
+  },
+
   // Vorübergehender Reservierungshinweis oben auf der Startseite.
   // Verschwindet von selbst ab `until` (1. Januar 2027, 00:00 Uhr deutscher Zeit;
   // im Winter gilt MEZ = UTC+1). Danach kann der Block bleiben oder gelöscht werden.
@@ -107,7 +121,7 @@ export const SITE = {
     { href: "#bilder", label: "Feiern" },
     { href: "#foodtruck", label: "Foodtruck" },
     { href: "#veranstaltungen", label: "Veranstaltungen" },
-    { href: "#besuch", label: "Besuch" },
+    { href: "#oeffnungszeiten", label: "Öffnungszeiten" },
   ] as const,
 
   social: {
