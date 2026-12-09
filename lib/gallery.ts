@@ -7,6 +7,8 @@ export type GalleryImage = {
    * re-check the layout when adding or removing images.
    */
   className: string;
+  /** Optionaler Bildausschnitt (CSS object-position), wenn das Motiv nicht mittig sitzt. */
+  position?: string;
 };
 
 export const GALLERY: GalleryImage[] = [
@@ -74,5 +76,21 @@ export const GALLERY: GalleryImage[] = [
     src: "/images/gallery/cupcakes-feier.jpg",
     alt: "Cupcake-Etagere zur Hochzeitsfeier mit essbaren Blüten",
     className: "col-span-12 row-span-2 sm:col-span-6 lg:col-span-4 lg:row-span-3",
+  },
+  {
+    src: "/images/gallery/buffet-tapas-spanien.jpg",
+    alt: "Langes Tapas-Buffet unter der spanischen Flagge mit Pimientos, Oliven, Soßen, Datteln im Speckmantel und Salaten",
+    className: "col-span-6 row-span-4 lg:col-span-4 lg:row-span-4",
+  },
+  {
+    src: "/images/gallery/buffet-tafel-salate.jpg",
+    alt: "Buffettafel mit Bulgur-Salat, Melonen-Feta-Salat, gefüllten Paprika und Kroketten",
+    className: "col-span-6 row-span-2 lg:col-span-4 lg:row-span-4",
+  },
+  {
+    src: "/images/gallery/paella-weihnachtsfeier-saal.jpg",
+    alt: "Große Pfanne Paella mit Muscheln vor dem festlich gedeckten Saal zur Weihnachtsfeier",
+    className: "col-span-6 row-span-2 lg:col-span-4 lg:row-span-4",
+    position: "center 82%",
   },
 ];
