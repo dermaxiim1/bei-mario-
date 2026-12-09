@@ -86,6 +86,7 @@ export const GALLERY: GalleryImage[] = [
     src: "/images/gallery/buffet-tafel-salate.jpg",
     alt: "Buffettafel mit Bulgur-Salat, Melonen-Feta-Salat, gefüllten Paprika und Kroketten",
     className: "col-span-6 row-span-2 lg:col-span-4 lg:row-span-4",
+    position: "center 75%",
   },
   {
     src: "/images/gallery/paella-weihnachtsfeier-saal.jpg",
