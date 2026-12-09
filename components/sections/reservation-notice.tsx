@@ -27,7 +27,7 @@ export function ReservationNotice() {
       data-reservation-notice
       aria-label="Hinweis zur Weihnachtszeit"
       suppressHydrationWarning
-      className="mt-[73px] bg-terra text-cream md:mt-[81px] lg:mt-[89px]"
+      className="mt-[73px] bg-terra text-cream md:mt-[81px] lg:mt-[89px] [[data-hours-first]~&]:mt-0"
     >
       <div className="mx-auto grid max-w-[1440px] gap-x-14 gap-y-6 px-6 py-7 lg:grid-cols-[minmax(0,400px)_1fr] lg:items-center lg:px-14 lg:py-10 xl:gap-x-20">
         <Image

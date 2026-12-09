@@ -23,14 +23,14 @@ export default function HomePage() {
   // Solange der Hinweis läuft, stehen die kommenden Termine direkt darunter.
   // Danach rücken sie wieder an ihren Platz weiter unten.
   const eventsOnTop = isReservationNoticeActive();
-  // Öffnungszeiten (mit Betriebsferien) stehen ganz oben, solange einer der
-  // befristeten Hinweise gilt; sonst direkt unter dem Hero.
+  // Öffnungszeiten (mit Betriebsferien) stehen ganz oben unter der Kopfzeile,
+  // solange einer der befristeten Hinweise gilt; sonst direkt unter dem Hero.
   const hoursOnTop = eventsOnTop || isHolidayNoticeActive();
 
   return (
     <main>
+      {hoursOnTop && <HoursBand first />}
       <ReservationNotice />
-      {hoursOnTop && <HoursBand first={!eventsOnTop} />}
       {eventsOnTop && <EventsSection />}
       <Hero />
       {!hoursOnTop && <HoursBand />}

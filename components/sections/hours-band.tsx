@@ -50,7 +50,7 @@ export function HoursBand({ first = false }: { first?: boolean }) {
           </div>
         )}
 
-        <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,320px)_1fr] lg:items-start">
+        <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,300px)_minmax(0,760px)] lg:items-start">
           <div>
             <h2
               id="oeffnungszeiten-titel"
@@ -66,7 +66,7 @@ export function HoursBand({ first = false }: { first?: boolean }) {
             </p>
           </div>
 
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 sm:grid-cols-2 sm:gap-x-12 xl:grid-cols-3">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 sm:grid-cols-2 sm:gap-x-12">
             {SITE.hours.map((row) => (
               <div
                 key={row.dayLabel}
