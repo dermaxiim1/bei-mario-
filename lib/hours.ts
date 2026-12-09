@@ -54,7 +54,7 @@ export function holidayNoticeText(now: Date = nowInBerlin()): string {
   if (open.length === 0) return "";
   const last = open[open.length - 1];
   const between = open.length > 1 ? " Dazwischen haben wir wie gewohnt geöffnet." : "";
-  return `Wir haben ${open.map((p) => p.text).join(" und ")} geschlossen.${between} Ab ${last.reopen} sind wir wieder für euch da.`;
+  return `Wir haben ${open.map((p) => p.text).join(" und ")} geschlossen.${between} Ab ${last.reopen}, sind wir wieder für euch da.`;
 }
 
 export const HOLIDAY_NOTICE_END = Date.parse(SITE.holidayClosure.until);
